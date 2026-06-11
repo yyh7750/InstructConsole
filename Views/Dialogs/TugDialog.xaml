@@ -1,0 +1,78 @@
+<Window x:Class="InstructConsole.Views.Dialogs.TugDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="예인선 (Tug)" Height="480" Width="760"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" FontSize="13">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 예인선 리스트 -->
+        <ListView Grid.Row="0" ItemsSource="{Binding Tugs}" SelectedItem="{Binding SelectedTug}"
+                  Margin="0,0,0,10">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ID" Width="40" DisplayMemberBinding="{Binding Index}" />
+                    <GridViewColumn Header="Name" Width="130" DisplayMemberBinding="{Binding Name}" />
+                    <GridViewColumn Header="State" Width="70" DisplayMemberBinding="{Binding State}" />
+                    <GridViewColumn Header="Position" Width="120" DisplayMemberBinding="{Binding PositionText}" />
+                    <GridViewColumn Header="Thrust [%]" Width="90" DisplayMemberBinding="{Binding Thrust, StringFormat=F1}" />
+                    <GridViewColumn Header="Dir. [deg]" Width="90" DisplayMemberBinding="{Binding Direction, StringFormat=F1}" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- 선택 예인선 운용 -->
+        <Grid Grid.Row="1" IsEnabled="{Binding IsTugSelected}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 운용 명령 버튼 -->
+            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                <TextBlock Text="운용 명령" FontWeight="Bold" Margin="0,0,0,4" />
+                <UniformGrid Columns="2">
+                    <Button Content="Start" Margin="2" Padding="6,3" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}" />
+                    <Button Content="Quit" Margin="2" Padding="6,3" Command="{Binding QuitCommand}" IsEnabled="{Binding CanQuit}" />
+                    <Button Content="Move to T.L." Margin="2" Padding="6,3" Command="{Binding MoveToTLCommand}" IsEnabled="{Binding CanMoveToTL}" />
+                    <Button Content="Move on T.L." Margin="2" Padding="6,3" Command="{Binding MoveOnTLCommand}" IsEnabled="{Binding CanMoveOnTL}" />
+                    <Button Content="Alongside" Margin="2" Padding="6,3" Command="{Binding AlongsideCommand}" IsEnabled="{Binding CanAlongside}" />
+                    <Button Content="Tow" Margin="2" Padding="6,3" Command="{Binding TowCommand}" IsEnabled="{Binding CanTow}" />
+                    <Button Content="Connect" Margin="2" Padding="6,3" Command="{Binding ConnectCommand}" IsEnabled="{Binding CanConnect}" />
+                    <Button Content="Disconnect" Margin="2" Padding="6,3" Command="{Binding DisconnectCommand}" IsEnabled="{Binding CanDisconnect}" />
+                    <Button Content="Push" Margin="2" Padding="6,3" Command="{Binding PushCommand}" IsEnabled="{Binding CanPush}" />
+                    <Button Content="Pull" Margin="2" Padding="6,3" Command="{Binding PullCommand}" IsEnabled="{Binding CanPull}" />
+                </UniformGrid>
+            </StackPanel>
+
+            <!-- 목표 위치 / 이동 방향 -->
+            <StackPanel Grid.Column="1" Margin="0,0,16,0">
+                <TextBlock Text="목표 위치 (Chock)" FontWeight="Bold" Margin="0,0,0,4" />
+                <ComboBox ItemsSource="{Binding ChockPositions}" SelectedIndex="{Binding TargetPosition}"
+                          IsEnabled="{Binding CanSelectPosition}" Margin="0,0,0,8" />
+                <TextBlock Text="이동 방향 (T.L.)" FontWeight="Bold" Margin="0,0,0,4" />
+                <StackPanel Orientation="Horizontal" IsEnabled="{Binding CanSelectDirectionTL}">
+                    <RadioButton Content="CW" GroupName="TugDir" IsChecked="{Binding IsClockwise}" Margin="0,0,12,0" />
+                    <RadioButton Content="CCW" GroupName="TugDir" IsChecked="{Binding IsCounterClockwise}" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- 방향 / 추력 -->
+            <StackPanel Grid.Column="2">
+                <CheckBox Content="Tractor 타입(-100~100)" IsChecked="{Binding TractorType}" Margin="0,0,0,8" />
+                <DockPanel Margin="0,2" LastChildFill="False">
+                    <TextBlock Text="방향 [deg]" Width="80" />
+                    <TextBox Width="70" Text="{Binding Direction, StringFormat=F1, UpdateSourceTrigger=PropertyChanged}" />
+                </DockPanel>
+                <DockPanel Margin="0,2" LastChildFill="False">
+                    <TextBlock Text="추력 [%]" Width="80" />
+                    <TextBox Width="70" Text="{Binding Thrust, StringFormat=F1, UpdateSourceTrigger=PropertyChanged}" />
+                </DockPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

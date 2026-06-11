@@ -1,0 +1,28 @@
+<Window x:Class="InstructConsole.Views.Dialogs.WaveDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="파랑 (Wave)" Height="180" Width="280"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" FontSize="13">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="120" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="파고 [m]" VerticalAlignment="Center" Margin="0,6" />
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="0,6"
+                 Text="{Binding WaveHeight, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Grid.Row="1" Text="파향 [deg]" VerticalAlignment="Center" Margin="0,6" />
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,6"
+                 Text="{Binding WaveDir, StringFormat=F0, UpdateSourceTrigger=PropertyChanged}" />
+
+        <CheckBox Grid.Row="2" Grid.ColumnSpan="2" Margin="0,10,0,0"
+                  Content="Instructor 제어" IsChecked="{Binding InstructWave}" />
+    </Grid>
+</Window>

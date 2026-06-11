@@ -1,0 +1,40 @@
+<Window x:Class="InstructConsole.Views.Dialogs.AnchorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="앵커 (Anchor)" Height="230" Width="360"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" FontSize="13">
+    <StackPanel Margin="16">
+        <TextBlock Margin="0,0,0,8">
+            <Run Text="앵커 수: " /><Run Text="{Binding AnchorCount}" FontWeight="Bold" />
+        </TextBlock>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="PORT" HorizontalAlignment="Center" FontWeight="Bold" />
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="STBD" HorizontalAlignment="Center" FontWeight="Bold" />
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="상태" VerticalAlignment="Center" Margin="0,4" />
+            <TextBox Grid.Row="1" Grid.Column="1" Margin="4" Text="{Binding StatusPort, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Grid.Row="1" Grid.Column="2" Margin="4" Text="{Binding StatusStbd, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="신출[m]" VerticalAlignment="Center" Margin="0,4" />
+            <TextBox Grid.Row="2" Grid.Column="1" Margin="4" Text="{Binding LengthPort, StringFormat=F1, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Grid.Row="2" Grid.Column="2" Margin="4" Text="{Binding LengthStbd, StringFormat=F1, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="전체[m]" VerticalAlignment="Center" Margin="0,4" />
+            <TextBlock Grid.Row="3" Grid.Column="1" Margin="4" HorizontalAlignment="Center" Text="{Binding TotalLengthPort, StringFormat=F1}" />
+            <TextBlock Grid.Row="3" Grid.Column="2" Margin="4" HorizontalAlignment="Center" Text="{Binding TotalLengthStbd, StringFormat=F1}" />
+        </Grid>
+    </StackPanel>
+</Window>

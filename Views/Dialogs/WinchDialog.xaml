@@ -1,0 +1,72 @@
+<Window x:Class="InstructConsole.Views.Dialogs.WinchDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="윈치 (Winch)" Height="560" Width="560"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" FontSize="13">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 헤더 -->
+        <Grid Grid.Row="0" Margin="0,0,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110" />
+                <ColumnDefinition Width="50" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="110" />
+                <ColumnDefinition Width="80" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="초크 위치" FontWeight="Bold" />
+            <TextBlock Grid.Column="1" Text="연결" FontWeight="Bold" />
+            <TextBlock Grid.Column="2" Text="볼라드" FontWeight="Bold" />
+            <TextBlock Grid.Column="3" Text="명령" FontWeight="Bold" />
+            <TextBlock Grid.Column="4" Text="장력[tonf]" FontWeight="Bold" />
+        </Grid>
+
+        <!-- 초크별 계류삭 -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Lines}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="50" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="80" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding ChockName}" VerticalAlignment="Center" />
+                            <CheckBox Grid.Column="1" IsChecked="{Binding Connected}" IsEnabled="{Binding CanConnect}" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="2" Margin="0,0,6,0"
+                                      ItemsSource="{Binding DataContext.BollardNames, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                      SelectedIndex="{Binding BollardId}" />
+                            <ComboBox Grid.Column="3" Margin="0,0,6,0"
+                                      ItemsSource="{Binding DataContext.CommandNames, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                      SelectedIndex="{Binding Command}" />
+                            <TextBox Grid.Column="4" Text="{Binding Tension, StringFormat=F0, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- 파단하중 -->
+        <Border Grid.Row="2" Margin="0,10,0,0" Background="#FAFAFA" BorderBrush="#DDD" BorderThickness="1" CornerRadius="4" Padding="10,8">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="파단하중:" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding BreakingLoad, StringFormat=F1}" Margin="6,0,16,0" VerticalAlignment="Center" FontWeight="Bold" />
+                    <TextBlock Text="설정값" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBox Width="80" Text="{Binding SetBreakingLoad, StringFormat=F1, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" />
+                    <Button Content="설정" Command="{Binding ApplyBreakingLoadCommand}" Padding="10,3" Margin="8,0,4,0" />
+                    <Button Content="초기화" Command="{Binding ResetBreakingLoadCommand}" Padding="10,3" />
+                </StackPanel>
+                <TextBlock Text="{Binding BreakingLoadMessage}" Foreground="#C00" Margin="0,4,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

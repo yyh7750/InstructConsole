@@ -1,0 +1,10 @@
+<UserControl x:Class="InstructConsole.Controls.Toggle.Toggle"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root" Cursor="Hand">
+    <Border x:Name="Body" CornerRadius="4" BorderBrush="#3A4A5E" BorderThickness="1"
+            MinWidth="64" MinHeight="30" Background="#37424F">
+        <TextBlock x:Name="Caption" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Margin="8,3" Foreground="#EAF0F6" FontWeight="SemiBold" />
+    </Border>
+</UserControl>

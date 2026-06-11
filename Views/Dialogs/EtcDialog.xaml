@@ -1,0 +1,15 @@
+<Window x:Class="InstructConsole.Views.Dialogs.EtcDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="자선 특수효과 (Etc)" Height="280" Width="240"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" FontSize="13">
+    <StackPanel Margin="16">
+        <CheckBox Content="피격 (Shot)" IsChecked="{Binding Shot}" Margin="0,4" />
+        <CheckBox Content="침몰 (Sink)" IsChecked="{Binding Sink}" Margin="0,4" />
+        <CheckBox Content="구명대 (Life Tube)" IsChecked="{Binding LifeTube}" Margin="0,4" />
+        <CheckBox Content="구명보트 (Life Boat)" IsChecked="{Binding LifeBoat}" Margin="0,4" />
+        <CheckBox Content="Life Flare" IsChecked="{Binding LifeFlare}" Margin="0,4" />
+        <CheckBox Content="Boat Flare" IsChecked="{Binding BoatFlare}" Margin="0,4" />
+        <CheckBox Content="Sonobuoy" IsChecked="{Binding Sonobuoy}" Margin="0,4" />
+    </StackPanel>
+</Window>

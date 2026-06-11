@@ -1,0 +1,33 @@
+<Window x:Class="InstructConsole.Views.Dialogs.CurrentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="조류 (Current)" Height="220" Width="280"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" FontSize="13">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="120" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="유속 [m/s]" VerticalAlignment="Center" Margin="0,6" />
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="0,6"
+                 Text="{Binding CurrentSpeed, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Grid.Row="1" Text="유향 [deg]" VerticalAlignment="Center" Margin="0,6" />
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,6"
+                 Text="{Binding CurrentDir, StringFormat=F0, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Grid.Row="2" Text="조위 [m]" VerticalAlignment="Center" Margin="0,6" />
+        <TextBox Grid.Row="2" Grid.Column="1" Margin="0,6"
+                 Text="{Binding CurrentHeight, StringFormat=F2, UpdateSourceTrigger=PropertyChanged}" />
+
+        <CheckBox Grid.Row="3" Grid.ColumnSpan="2" Margin="0,10,0,0"
+                  Content="Instructor 제어" IsChecked="{Binding InstructCurrent}" />
+    </Grid>
+</Window>
